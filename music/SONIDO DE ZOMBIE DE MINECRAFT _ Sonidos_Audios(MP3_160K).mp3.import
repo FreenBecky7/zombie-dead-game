@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c4nggo3ton7d1"
+path="res://.godot/imported/SONIDO DE ZOMBIE DE MINECRAFT _ Sonidos_Audios(MP3_160K).mp3-a0588ab30809a201a0c3c2d54a760f64.mp3str"
+
+[deps]
+
+source_file="res://music/SONIDO DE ZOMBIE DE MINECRAFT _ Sonidos_Audios(MP3_160K).mp3"
+dest_files=["res://.godot/imported/SONIDO DE ZOMBIE DE MINECRAFT _ Sonidos_Audios(MP3_160K).mp3-a0588ab30809a201a0c3c2d54a760f64.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

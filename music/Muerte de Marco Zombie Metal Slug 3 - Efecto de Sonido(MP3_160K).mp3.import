@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://723m3fdqerhy"
+path="res://.godot/imported/Muerte de Marco Zombie Metal Slug 3 - Efecto de Sonido(MP3_160K).mp3-604b3defa9991dd67589c64b7bc161a9.mp3str"
+
+[deps]
+
+source_file="res://music/Muerte de Marco Zombie Metal Slug 3 - Efecto de Sonido(MP3_160K).mp3"
+dest_files=["res://.godot/imported/Muerte de Marco Zombie Metal Slug 3 - Efecto de Sonido(MP3_160K).mp3-604b3defa9991dd67589c64b7bc161a9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

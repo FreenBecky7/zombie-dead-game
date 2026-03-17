@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7owwoiqa00jq"
+path="res://.godot/imported/Plants vs  Zombies 2  Pompadour and Bikini Zombie Voice Clips.mp3-648088d12d010ee781da8ad816f100a3.mp3str"
+
+[deps]
+
+source_file="res://music/Plants vs  Zombies 2  Pompadour and Bikini Zombie Voice Clips.mp3"
+dest_files=["res://.godot/imported/Plants vs  Zombies 2  Pompadour and Bikini Zombie Voice Clips.mp3-648088d12d010ee781da8ad816f100a3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

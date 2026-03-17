@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ducutvce4yf8j"
+path="res://.godot/imported/La canción del Ghost Zombie 💀🧟 (Meet the frownies x Lovely Bastards) Sub español.mp3-67c2e48cb13bdc3f05b0551fe8eecc7d.mp3str"
+
+[deps]
+
+source_file="res://music/La canción del Ghost Zombie 💀🧟 (Meet the frownies x Lovely Bastards) Sub español.mp3"
+dest_files=["res://.godot/imported/La canción del Ghost Zombie 💀🧟 (Meet the frownies x Lovely Bastards) Sub español.mp3-67c2e48cb13bdc3f05b0551fe8eecc7d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

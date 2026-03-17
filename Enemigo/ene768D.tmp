@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvjxr4kbgh88t"]
+
+[ext_resource type="Script" path="res://Enemigo/enemigo.gd" id="1_ov0ci"]
+[ext_resource type="Texture2D" uid="uid://xchtool8v6ih" path="res://assets/enemigo2-removebg-preview.png" id="2_whws2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6klxy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7j76x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_whws2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_ov0ci")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_6klxy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_7j76x")

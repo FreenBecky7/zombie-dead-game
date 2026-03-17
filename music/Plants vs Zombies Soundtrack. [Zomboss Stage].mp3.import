@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://j2x3db3lpp61"
+path="res://.godot/imported/Plants vs Zombies Soundtrack. [Zomboss Stage].mp3-d3d2b069b502499128db8220f7a7b27f.mp3str"
+
+[deps]
+
+source_file="res://music/Plants vs Zombies Soundtrack. [Zomboss Stage].mp3"
+dest_files=["res://.godot/imported/Plants vs Zombies Soundtrack. [Zomboss Stage].mp3-d3d2b069b502499128db8220f7a7b27f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

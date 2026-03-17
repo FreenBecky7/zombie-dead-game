@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://cluw24g5fjak7"]
+
+[ext_resource type="Script" path="res://menu/inicio.gd" id="1_3kcig"]
+[ext_resource type="Texture2D" uid="uid://cffogwxdnvr8b" path="res://assets/AnimationWallpaper.png" id="2_jwfsw"]
+[ext_resource type="FontFile" uid="uid://dsxdtv6s0nn7r" path="res://fuente/Connection.otf" id="3_ba4dj"]
+[ext_resource type="AudioStream" uid="uid://j2x3db3lpp61" path="res://music/Plants vs Zombies Soundtrack. [Zomboss Stage].mp3" id="4_hx4rt"]
+
+[node name="inicio" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3kcig")
+
+[node name="Fondo" type="Node" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(575, 398.5)
+scale = Vector2(3.01182, 2.63)
+texture = ExtResource("2_jwfsw")
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0.1, 0.055, 0.1, 1)
+layout_mode = 0
+offset_left = 402.0
+offset_top = 152.0
+offset_right = 766.0
+offset_bottom = 239.0
+theme_override_fonts/font = ExtResource("3_ba4dj")
+theme_override_font_sizes/font_size = 70
+text = "Brain Trap"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 245.0
+offset_right = 645.0
+offset_bottom = 304.0
+theme_override_fonts/font = ExtResource("3_ba4dj")
+theme_override_font_sizes/font_size = 30
+text = "Jugar"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 481.0
+offset_top = 312.0
+offset_right = 646.0
+offset_bottom = 362.0
+theme_override_fonts/font = ExtResource("3_ba4dj")
+theme_override_font_sizes/font_size = 30
+text = "Salir"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hx4rt")
+volume_db = 1.625
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

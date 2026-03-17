@@ -1,0 +1,80 @@
+[gd_scene load_steps=8 format=3 uid="uid://c6ocdtcamjugm"]
+
+[ext_resource type="Script" path="res://main/main.gd" id="1_g6xiy"]
+[ext_resource type="PackedScene" uid="uid://daivq0je5nd1e" path="res://personaje_1/personaje1.tscn" id="2_ry1mv"]
+[ext_resource type="Texture2D" uid="uid://ddfjujrueown" path="res://assets/Captura de pantalla 2024-11-08 123532.png" id="2_tx20x"]
+[ext_resource type="Script" path="res://main/hub.gd" id="3_qfktf"]
+[ext_resource type="PackedScene" uid="uid://dvjxr4kbgh88t" path="res://Enemigo/enemigo.tscn" id="4_6jlg3"]
+[ext_resource type="FontFile" uid="uid://0b546efvpdno" path="res://fuente/KiriFont.otf" id="4_akj3p"]
+[ext_resource type="AudioStream" uid="uid://b7owwoiqa00jq" path="res://music/Plants vs  Zombies 2  Pompadour and Bikini Zombie Voice Clips.mp3" id="7_5vjpm"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_g6xiy")
+
+[node name="Contenedor" type="Node" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(601, 404.5)
+scale = Vector2(3.00505, 3.12891)
+texture = ExtResource("2_tx20x")
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 39.0
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_qfktf")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -26.0
+anchor_right = -26.0
+offset_left = 48.0
+offset_top = -34.0
+offset_right = 1150.0
+offset_bottom = 15.0
+
+[node name="LblScore" type="Label" parent="HUD/MarginContainer"]
+modulate = Color(0.988571, 0.995419, 0.999958, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_akj3p")
+text = "Puntos"
+horizontal_alignment = 2
+
+[node name="LblTimer" type="Label" parent="HUD/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_akj3p")
+text = "Tiempo"
+
+[node name="LblGameOver" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 249.0
+offset_top = -1.0
+offset_right = 332.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("4_akj3p")
+text = "GameOver"
+
+[node name="GameTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_ry1mv")]
+position = Vector2(-38, -14)
+
+[node name="TimerEnemigo" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="Area2D" parent="." instance=ExtResource("4_6jlg3")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_5vjpm")
+volume_db = 7.313
+autoplay = true
+
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="timeout" from="TimerEnemigo" to="." method="_on_timer_enemigo_timeout"]

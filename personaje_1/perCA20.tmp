@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3 uid="uid://daivq0je5nd1e"]
+
+[ext_resource type="Texture2D" uid="uid://cfnj4lpbs8iwr" path="res://assets/zombie_conejo-removebg-preview.png" id="1_8gwrr"]
+
+[sub_resource type="GDScript" id="GDScript_71lbb"]
+script/source = "extends CharacterBody2D
+
+@export var speed = 350
+
+# Añadir referencia al sprite del personaje
+@onready var sprite = $Sprite2D  # Cambia el nombre si tu sprite tiene otro nombre
+
+# Llamado en cada frame de física
+func _physics_process(delta: float) -> void:
+    get_input_and_move()
+
+    # Verificar límites de la pantalla
+    clamp_position_to_screen()
+
+    # Procesar la animación
+    process_animation()
+
+# Función para obtener la entrada del jugador y mover al personaje
+func get_input_and_move():
+    var input_direction = Input.get_vector(\"left\", \"right\", \"up\", \"down\")
+
+
+# Función que restringe al personaje dentro de los límites de la pantalla
+func clamp_position_to_screen():
+    var screen_size = get_viewport().size  # Tamaño real de la ventana
+    var half_sprite_width = sprite.texture.get_width() / 2  # Ajustar a la mitad del ancho
+    var half_sprite_height = sprite.texture.get_height() / 2  # Ajustar a la mitad de la altura
+
+    # Asegurarse de que el personaje se mantenga dentro de los límites de la pantalla,
+    # tomando en cuenta el tamaño del sprite
+    position.x = clamp(position.x, half_sprite_width, screen_size.x - half_sprite_width)
+    position.y = clamp(position.y, half_sprite_height, screen_size.y - half_sprite_height)
+
+# Método para animar al personaje dependiendo de la dirección del movimiento
+func process_animation():
+    var input_direction = Input.get_vector(\"left\", \"right\", \"up\", \"down\")
+    if input_direction.x < 0:
+        sprite.flip_h = true  # Cambiar la dirección del sprite
+    elif input_direction.x > 0:
+        sprite.flip_h = false  # Cambiar la dirección del sprite
+    # Puedes agregar más lógica aquí para otras animaciones (por ejemplo, correr, estar parado)
+
+# Añadir el personaje al grupo \"jugadores\" para detectar colisiones
+func game_overPlayer():
+    print(\"Ya me mori sherek\")
+    set_process(false)
+    set_physics_process(false)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lfjrt"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
+position = Vector2(-16, -12)
+scale = Vector2(1.7, 1.7)
+script = SubResource("GDScript_71lbb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_8gwrr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5.88235, 7.05882)
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_lfjrt")
+one_way_collision_margin = 0.0
